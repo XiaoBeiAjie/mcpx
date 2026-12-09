@@ -194,7 +194,7 @@ func loadFile(path, client string) ([]Server, error) {
 func loadMCPXConfig(path string) ([]Server, error) {
 	cfg, err := config.LoadSkippingSpecURLs(path) // scan skips openapi backends anyway
 	if err != nil {
-		return nil, err
+		return nil, fmt.Errorf("%s: %w", path, err)
 	}
 	var out []Server
 	for _, sc := range cfg.Servers {
